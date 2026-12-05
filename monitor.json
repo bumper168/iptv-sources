@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 11:25",
+  "updated_at": "2026-12-05 11:29",
   "sources": {
     "guovin": {
       "name": "Guovin/IPTV-API",
@@ -9,7 +9,7 @@
       "sha256": "77c85870fd3cf58b",
       "data_date": "2026-10-12 11:25:50",
       "pushed_at": "2026-10-14",
-      "checked_at": "2026-12-05 11:24",
+      "checked_at": "2026-12-05 11:27",
       "last_changed": "2026-12-05 11:20"
     },
     "iptvorg": {
@@ -20,19 +20,19 @@
       "sha256": "b46cbd709ec77bf1",
       "data_date": "",
       "pushed_at": "2026-12-05",
-      "checked_at": "2026-12-05 11:24",
+      "checked_at": "2026-12-05 11:27",
       "last_changed": "2026-12-05 11:20"
     },
     "chinaiptv": {
       "name": "hujingguang/ChinaIPTV",
       "repo": "hujingguang/ChinaIPTV",
       "status": "正常",
-      "channels": 505,
-      "sha256": "56a9eabd32a8788d",
+      "channels": 507,
+      "sha256": "ee567ddbf1906f91",
       "data_date": "",
       "pushed_at": "2026-12-05",
-      "checked_at": "2026-12-05 11:24",
-      "last_changed": "2026-12-05 11:20"
+      "checked_at": "2026-12-05 11:27",
+      "last_changed": "2026-12-05 11:27"
     },
     "yunnysunny": {
       "name": "yunnysunny/iptv-sources",
@@ -42,7 +42,7 @@
       "sha256": "b1f240ad7e702f5b",
       "data_date": "",
       "pushed_at": "2026-11-17",
-      "checked_at": "2026-12-05 11:24",
+      "checked_at": "2026-12-05 11:27",
       "last_changed": "2026-12-05 11:20"
     },
     "dongyubin": {
@@ -53,7 +53,7 @@
       "sha256": "f899d18134623238",
       "data_date": "",
       "pushed_at": "2026-11-21",
-      "checked_at": "2026-12-05 11:24",
+      "checked_at": "2026-12-05 11:27",
       "last_changed": "2026-12-05 11:20"
     }
   }
