@@ -66,6 +66,8 @@ MAX_TEST = int(os.environ.get("MAX_TEST", "6000"))       # 单次最多测速的
 TEST_WORKERS = int(os.environ.get("TEST_WORKERS", "64"))
 CAND_PER_NAME = int(os.environ.get("CAND_PER_NAME", "6"))  # 每个频道名最多送测几个
 KEEP_PER_NAME = int(os.environ.get("KEEP_PER_NAME", "3"))  # 每个频道名最终保留几个
+STALE_DAYS = int(os.environ.get("STALE_DAYS", "7"))       # 上游数据超这么多天 → 降级为兜底（只补位）
+PAUSE_DAYS = int(os.environ.get("PAUSE_DAYS", "90"))      # 超这么多天 → 直接不再采集
 DOWNLOAD_WORKERS = 8
 TEST_TIMEOUT = 6
 
@@ -578,7 +580,7 @@ def build_status(channels, entries, stats):
     lines.append("|---|---|---|---|---|---|")
     for e in entries:
         cnt = len(e["channels"])
-        icon = "✅" if e["ok"] else "❌"
+        icon = "⏸" if e.get("paused") else ("✅" if e["ok"] else "❌")
         lines.append(
             f"| {e['name']} | [{e['repo']}](https://github.com/{e['repo']}) | {e.get('pushed_at','-')} | "
             f"{e.get('data_date') or '-'} | {icon} {e['status']} | {cnt} |"
@@ -594,7 +596,8 @@ def build_status(channels, entries, stats):
         lines.append(f"| {name} | {by_cat.get(cat, 0)} |")
     lines.append(f"| 其他 | {by_cat.get('other', 0)} |")
     if stats.get("stale"):
-        lines.append("\n> ⚠️ 以下上游的最新数据时间已超过 7 天，可能已停止更新：" + "、".join(stats["stale"]))
+        lines.append("\n> ⚠️ 上游数据超期处理（7 天以上降级为兜底、只补别人没有的频道；90 天以上不再采集）："
+                     + "、".join(stats["stale"]))
     with open(STATUS_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     log(f"  写入 STATUS.md")
@@ -623,6 +626,11 @@ def save_state(entries):
     changed = []
     for e in entries:
         old = state.get(e["id"], {})
+        if e.get("paused"):
+            # 暂停采集的上游保留旧记录（尤其是 data_date），否则下次就判断不出它停更了
+            if old:
+                state[e["id"]] = dict(old, status=e["status"], checked_at=e["checked_at"])
+            continue
         same = old.get("sha256") == e["sha256"] and e["sha256"]
         rec = {
             "name": e["name"], "repo": e["repo"], "status": e["status"],
@@ -638,6 +646,19 @@ def save_state(entries):
         json.dump({"updated_at": now_cst().strftime("%Y-%m-%d %H:%M"), "sources": state},
                   f, ensure_ascii=False, indent=2)
     return changed
+
+
+# ============================ 上游新鲜度 ============================
+def upstream_age_days(src, state):
+    """用上一次记录里的「数据自身时间」判断上游有多旧；没有时间信息就不判断。"""
+    rec = state.get(src["id"]) or {}
+    d = (rec.get("data_date") or "")[:10]
+    if not d:
+        return None
+    try:
+        return (now_cst().date() - datetime.strptime(d, "%Y-%m-%d").date()).days
+    except ValueError:
+        return None
 
 
 def enrich_pushed_at(entries):
@@ -708,6 +729,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--push", choices=["none", "api", "git"], default="none")
     ap.add_argument("--no-test", action="store_true", help="跳过测速（调试用）")
+    ap.add_argument("--include-paused", action="store_true", help="强制采集已判定停更的上游")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -717,8 +739,29 @@ def main():
 
     log("\n[1/6] 抓取上游...")
     entries = []
+    prev_state = load_state()
+    active_sources = []
+    for s in SOURCES:
+        age = upstream_age_days(s, prev_state)
+        if age is not None and age >= PAUSE_DAYS and not args.include_paused:
+            entries.append({
+                "id": s["id"], "name": s["name"], "repo": s.get("repo", ""),
+                "mode": s["mode"], "note": s.get("note", ""),
+                "ok": False, "status": f"已暂停采集（上游数据停更 {age} 天）",
+                "channels": [], "lists_used": 0, "bytes": 0, "sha256": "",
+                "data_date": "", "checked_at": now_cst().strftime("%Y-%m-%d %H:%M"),
+                "elapsed": 0, "paused": True,
+            })
+            log(f"  {s['name']}: 跳过，数据已停更 {age} 天")
+            continue
+        if age is not None and age > STALE_DAYS:
+            s = dict(s)
+            s["priority"] = 9          # 排到最后，只补别人没有的频道
+            log(f"  {s['name']}: 数据 {age} 天未更新，降级为兜底源")
+        active_sources.append(s)
+
     with ThreadPoolExecutor(max_workers=DOWNLOAD_WORKERS) as ex:
-        futures = {ex.submit(fetch_source, s): s for s in SOURCES}
+        futures = {ex.submit(fetch_source, s): s for s in active_sources}
         for fut in as_completed(futures):
             e = fut.result()
             log(f"  {e['name']}: {e['status']} / {len(e['channels'])} 个频道 ({e['elapsed']}s)")
@@ -746,12 +789,15 @@ def main():
     stale = []
     for e in entries:
         d = (e.get("data_date") or "")[:10]
+        if e.get("paused"):
+            stale.append(f"{e['name']}（已暂停采集）")
+            continue
         if not d:
             continue
         try:
             age = (now_cst().date() - datetime.strptime(d, "%Y-%m-%d").date()).days
-            if age > 7:
-                stale.append(f"{e['name']}（{age} 天）")
+            if age > STALE_DAYS:
+                stale.append(f"{e['name']}（数据 {age} 天未更新，已降级）")
         except ValueError:
             pass
     stats = {"merged": len(merged), "tested": min(len(candidates), MAX_TEST), "stale": stale}
