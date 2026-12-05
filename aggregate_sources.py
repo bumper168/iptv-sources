@@ -616,7 +616,10 @@ def load_state():
 
 
 def save_state(entries):
-    state = load_state()
+    raw_state = load_state()
+    # 只保留真正的上游记录，丢掉历史嵌套残留（updated_at / sources 这类键）
+    state = {k: v for k, v in raw_state.items()
+             if isinstance(v, dict) and "checked_at" in v and "sha256" in v}
     changed = []
     for e in entries:
         old = state.get(e["id"], {})
