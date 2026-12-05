@@ -607,7 +607,9 @@ def load_state():
     if os.path.exists(STATE_FILE):
         try:
             with open(STATE_FILE, encoding="utf-8") as f:
-                return json.load(f)
+                data = json.load(f)
+            # 兼容历史结构：只取 sources 这一层，避免每跑一次往里套一层
+            return data.get("sources", {}) if isinstance(data, dict) else {}
         except Exception:  # noqa: BLE001
             return {}
     return {}
