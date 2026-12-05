@@ -763,7 +763,6 @@ def main():
     # 同步 App 内置兜底源（仅在真实测速后，避免把未验证的源写进 APK）
     app_asset = os.path.join(os.path.dirname(BASE_DIR), "app", "src", "main", "assets", "direct_sources.m3u")
     if not args.no_test and os.path.isdir(os.path.dirname(app_asset)):
-        import shutil
         shutil.copy2(os.path.join(OUTPUT_DIR, "direct_sources.m3u"), app_asset)
         log("  已同步 App 内置兜底源")
 
