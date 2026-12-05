@@ -37,6 +37,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MAX_TEST: '6000'
           TEST_WORKERS: '64'
+          TZ: 'Asia/Shanghai'
         run: python aggregate_sources.py --push git
 
       - name: 写入运行摘要
