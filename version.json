@@ -6,7 +6,8 @@
     "直播源改为每 2 小时自动聚合，失效频道自动剔除",
     "优化源下载镜像，国内网络更稳定"
   ],
-  "apkUrl": "https://github.com/bumper168/iptv-sources/releases/latest/download/seeTV.apk",
+  "apkUrl": "https://ghfast.top/https://github.com/bumper168/iptv-sources/releases/latest/download/seeTV.apk",
+  "apkUrlBackup": "https://gh-proxy.com/https://github.com/bumper168/iptv-sources/releases/latest/download/seeTV.apk",
   "pageUrl": "https://github.com/bumper168/iptv-sources/releases/latest",
   "updatedAt": "2026-12-05"
 }
