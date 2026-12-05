@@ -580,7 +580,7 @@ def build_status(channels, entries, stats):
     lines.append("|---|---|---|---|---|---|")
     for e in entries:
         cnt = len(e["channels"])
-        icon = "⏸" if e.get("paused") else ("✅" if e["ok"] else "❌")
+        icon = "⏸" if e.get("paused") else ("⚠️" if e.get("demoted") else ("✅" if e["ok"] else "❌"))
         lines.append(
             f"| {e['name']} | [{e['repo']}](https://github.com/{e['repo']}) | {e.get('pushed_at','-')} | "
             f"{e.get('data_date') or '-'} | {icon} {e['status']} | {cnt} |"
@@ -756,6 +756,7 @@ def main():
             continue
         if age is not None and age > STALE_DAYS:
             s = dict(s)
+            s["_demote_age"] = age
             s["priority"] = 9          # 排到最后，只补别人没有的频道
             log(f"  {s['name']}: 数据 {age} 天未更新，降级为兜底源")
         active_sources.append(s)
@@ -764,6 +765,10 @@ def main():
         futures = {ex.submit(fetch_source, s): s for s in active_sources}
         for fut in as_completed(futures):
             e = fut.result()
+            d_age = futures[fut].get("_demote_age")
+            if d_age:
+                e["status"] = f"{e['status']}（数据 {d_age} 天未更新，降级为兜底）"
+                e["demoted"] = d_age
             log(f"  {e['name']}: {e['status']} / {len(e['channels'])} 个频道 ({e['elapsed']}s)")
             entries.append(e)
     entries.sort(key=lambda e: [s["id"] for s in SOURCES].index(e["id"]))
