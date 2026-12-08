@@ -1,49 +1,49 @@
 {
-  "updated_at": "2026-12-07 23:10",
+  "updated_at": "2026-12-08 13:01",
   "sources": {
     "guovin": {
       "name": "Guovin/IPTV-API",
       "repo": "Guovin/iptv-api",
-      "status": "正常（数据 56 天未更新，降级为兜底）",
+      "status": "正常（数据 57 天未更新，降级为兜底）",
       "channels": 838,
       "sha256": "77c85870fd3cf58b",
       "data_date": "2026-10-12 11:25:50",
       "pushed_at": "2026-10-14",
-      "checked_at": "2026-12-07 23:08",
+      "checked_at": "2026-12-08 12:59",
       "last_changed": "2026-12-05 10:38"
     },
     "iptvorg": {
       "name": "iptv-org/iptv",
       "repo": "iptv-org/iptv",
       "status": "正常",
-      "channels": 218,
-      "sha256": "8f1a8f1f17627ffd",
+      "channels": 220,
+      "sha256": "7b53c3bc035a78d7",
       "data_date": "",
-      "pushed_at": "2026-12-07",
-      "checked_at": "2026-12-07 23:08",
-      "last_changed": "2026-12-07 11:25"
+      "pushed_at": "2026-12-08",
+      "checked_at": "2026-12-08 12:59",
+      "last_changed": "2026-12-08 12:59"
     },
     "chinaiptv": {
       "name": "hujingguang/ChinaIPTV",
       "repo": "hujingguang/ChinaIPTV",
       "status": "正常",
-      "channels": 526,
-      "sha256": "3b8ac9536b7d90c7",
+      "channels": 529,
+      "sha256": "7e6d89b58f27f236",
       "data_date": "",
-      "pushed_at": "2026-12-07",
-      "checked_at": "2026-12-07 23:08",
-      "last_changed": "2026-12-07 23:08"
+      "pushed_at": "2026-12-08",
+      "checked_at": "2026-12-08 12:59",
+      "last_changed": "2026-12-08 12:59"
     },
     "yunnysunny": {
       "name": "yunnysunny/iptv-sources",
       "repo": "yunnysunny/iptv-sources",
       "status": "正常",
-      "channels": 599,
-      "sha256": "3a003528fba568dd",
+      "channels": 606,
+      "sha256": "3a3d4e3e820dff5d",
       "data_date": "",
       "pushed_at": "2026-12-07",
-      "checked_at": "2026-12-07 23:08",
-      "last_changed": "2026-12-07 23:08"
+      "checked_at": "2026-12-08 12:59",
+      "last_changed": "2026-12-08 12:59"
     },
     "dongyubin": {
       "name": "dongyubin/IPTV",
@@ -53,7 +53,7 @@
       "sha256": "f899d18134623238",
       "data_date": "",
       "pushed_at": "2026-11-21",
-      "checked_at": "2026-12-07 23:08",
+      "checked_at": "2026-12-08 12:59",
       "last_changed": "2026-12-05 10:38"
     }
   }
