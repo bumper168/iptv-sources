@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10 01:54",
+  "updated_at": "2026-12-10 15:38",
   "sources": {
     "guovin": {
       "name": "Guovin/IPTV-API",
@@ -9,7 +9,7 @@
       "sha256": "77c85870fd3cf58b",
       "data_date": "2026-10-12 11:25:50",
       "pushed_at": "2026-10-14",
-      "checked_at": "2026-12-10 01:52",
+      "checked_at": "2026-12-10 15:36",
       "last_changed": "2026-12-05 10:38"
     },
     "iptvorg": {
@@ -19,42 +19,42 @@
       "channels": 220,
       "sha256": "7b53c3bc035a78d7",
       "data_date": "",
-      "pushed_at": "2026-12-09",
-      "checked_at": "2026-12-10 01:52",
+      "pushed_at": "2026-12-10",
+      "checked_at": "2026-12-10 15:36",
       "last_changed": "2026-12-08 12:59"
     },
     "chinaiptv": {
       "name": "hujingguang/ChinaIPTV",
       "repo": "hujingguang/ChinaIPTV",
       "status": "正常",
-      "channels": 526,
-      "sha256": "42faa3851047dd09",
+      "channels": 525,
+      "sha256": "ae0300f01261ff3c",
       "data_date": "",
-      "pushed_at": "2026-12-09",
-      "checked_at": "2026-12-10 01:52",
-      "last_changed": "2026-12-10 01:52"
+      "pushed_at": "2026-12-10",
+      "checked_at": "2026-12-10 15:36",
+      "last_changed": "2026-12-10 15:36"
     },
     "yunnysunny": {
       "name": "yunnysunny/iptv-sources",
       "repo": "yunnysunny/iptv-sources",
       "status": "正常",
-      "channels": 577,
-      "sha256": "45da87278c7dc28c",
+      "channels": 605,
+      "sha256": "e7c6603de0ac1028",
       "data_date": "",
       "pushed_at": "2026-12-07",
-      "checked_at": "2026-12-10 01:52",
-      "last_changed": "2026-12-10 01:52"
+      "checked_at": "2026-12-10 15:36",
+      "last_changed": "2026-12-10 15:36"
     },
     "dongyubin": {
       "name": "dongyubin/IPTV",
       "repo": "dongyubin/IPTV",
       "status": "部分失败(6)",
       "channels": 1415,
-      "sha256": "f899d18134623238",
+      "sha256": "9a833f6d5c006edb",
       "data_date": "",
       "pushed_at": "2026-11-21",
-      "checked_at": "2026-12-10 01:52",
-      "last_changed": "2026-12-05 10:38"
+      "checked_at": "2026-12-10 15:36",
+      "last_changed": "2026-12-10 15:36"
     }
   }
 }
