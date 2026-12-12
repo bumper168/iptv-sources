@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12 02:06",
+  "updated_at": "2026-12-12 17:31",
   "sources": {
     "guovin": {
       "name": "Guovin/IPTV-API",
@@ -9,52 +9,52 @@
       "sha256": "77c85870fd3cf58b",
       "data_date": "2026-10-12 11:25:50",
       "pushed_at": "2026-10-14",
-      "checked_at": "2026-12-12 02:04",
+      "checked_at": "2026-12-12 17:29",
       "last_changed": "2026-12-05 10:38"
     },
     "iptvorg": {
       "name": "iptv-org/iptv",
       "repo": "iptv-org/iptv",
       "status": "正常",
-      "channels": 220,
-      "sha256": "7b53c3bc035a78d7",
+      "channels": 219,
+      "sha256": "5919035df9007732",
       "data_date": "",
-      "pushed_at": "2026-12-11",
-      "checked_at": "2026-12-12 02:04",
-      "last_changed": "2026-12-08 12:59"
+      "pushed_at": "2026-12-12",
+      "checked_at": "2026-12-12 17:29",
+      "last_changed": "2026-12-12 17:29"
     },
     "chinaiptv": {
       "name": "hujingguang/ChinaIPTV",
       "repo": "hujingguang/ChinaIPTV",
       "status": "正常",
       "channels": 528,
-      "sha256": "72e269e8741c36dd",
+      "sha256": "cd962972f4798c80",
       "data_date": "",
-      "pushed_at": "2026-12-11",
-      "checked_at": "2026-12-12 02:04",
-      "last_changed": "2026-12-12 02:04"
+      "pushed_at": "2026-12-12",
+      "checked_at": "2026-12-12 17:29",
+      "last_changed": "2026-12-12 17:29"
     },
     "yunnysunny": {
       "name": "yunnysunny/iptv-sources",
       "repo": "yunnysunny/iptv-sources",
       "status": "正常",
-      "channels": 594,
-      "sha256": "6e980a51ee7e9cde",
+      "channels": 579,
+      "sha256": "71c79b3bc786bd13",
       "data_date": "",
       "pushed_at": "2026-12-07",
-      "checked_at": "2026-12-12 02:04",
-      "last_changed": "2026-12-12 02:04"
+      "checked_at": "2026-12-12 17:29",
+      "last_changed": "2026-12-12 17:29"
     },
     "dongyubin": {
       "name": "dongyubin/IPTV",
       "repo": "dongyubin/IPTV",
       "status": "部分失败(6)",
-      "channels": 1415,
-      "sha256": "78be90a8e10b42b5",
+      "channels": 1414,
+      "sha256": "fb30cec9b324d030",
       "data_date": "",
       "pushed_at": "2026-12-11",
-      "checked_at": "2026-12-12 02:04",
-      "last_changed": "2026-12-11 09:30"
+      "checked_at": "2026-12-12 17:29",
+      "last_changed": "2026-12-12 17:29"
     }
   }
 }

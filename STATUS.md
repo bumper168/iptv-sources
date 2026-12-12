@@ -1,26 +1,26 @@
 # SeeTV 直播源监控状态
 
-- 最后检查：**2026-12-12 02:06**（北京时间）
-- 累计收录：**3027** 个候选 → 测速 **2764** → 可用 **773** 路
+- 最后检查：**2026-12-12 17:31**（北京时间）
+- 累计收录：**3006** 个候选 → 测速 **2756** → 可用 **734** 路
 - App 订阅地址：`https://raw.githubusercontent.com/bumper168/iptv-sources/main/direct_sources.m3u`
 
 | 上游 | 仓库 | 上游最近提交 | 数据时间 | 状态 | 抓取 |
 |---|---|---|---|---|---|
 | Guovin/IPTV-API | [Guovin/iptv-api](https://github.com/Guovin/iptv-api) | 2026-10-14 | 2026-10-12 11:25:50 | ⚠️ 正常（数据 61 天未更新，降级为兜底） | 838 |
-| iptv-org/iptv | [iptv-org/iptv](https://github.com/iptv-org/iptv) | 2026-12-11 | - | ✅ 正常 | 220 |
-| hujingguang/ChinaIPTV | [hujingguang/ChinaIPTV](https://github.com/hujingguang/ChinaIPTV) | 2026-12-11 | - | ✅ 正常 | 528 |
-| yunnysunny/iptv-sources | [yunnysunny/iptv-sources](https://github.com/yunnysunny/iptv-sources) | 2026-12-07 | - | ✅ 正常 | 594 |
-| dongyubin/IPTV | [dongyubin/IPTV](https://github.com/dongyubin/IPTV) | 2026-12-11 | - | ✅ 部分失败(6) | 1415 |
+| iptv-org/iptv | [iptv-org/iptv](https://github.com/iptv-org/iptv) | 2026-12-12 | - | ✅ 正常 | 219 |
+| hujingguang/ChinaIPTV | [hujingguang/ChinaIPTV](https://github.com/hujingguang/ChinaIPTV) | 2026-12-12 | - | ✅ 正常 | 528 |
+| yunnysunny/iptv-sources | [yunnysunny/iptv-sources](https://github.com/yunnysunny/iptv-sources) | 2026-12-07 | - | ✅ 正常 | 579 |
+| dongyubin/IPTV | [dongyubin/IPTV](https://github.com/dongyubin/IPTV) | 2026-12-11 | - | ✅ 部分失败(6) | 1414 |
 
 ### 分类统计
 
 | 分类 | 可用频道 |
 |---|---|
-| 央视频道 | 65 |
-| 卫视频道 | 72 |
-| 地方频道 | 324 |
+| 央视频道 | 59 |
+| 卫视频道 | 62 |
+| 地方频道 | 296 |
 | 港台频道 | 15 |
 | 国外频道 | 0 |
-| 其他 | 297 |
+| 其他 | 302 |
 
 > ⚠️ 上游数据超期处理（7 天以上降级为兜底、只补别人没有的频道；90 天以上不再采集）：Guovin/IPTV-API（数据 61 天未更新，已降级）
